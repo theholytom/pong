@@ -1,4 +1,0 @@
-/Users/tomholy/Applications/CLion.app/Contents/bin/cmake/mac/aarch64/bin/cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_MAKE_PROGRAM=/Users/tomholy/Applications/CLion.app/Contents/bin/ninja/mac/aarch64/ninja -G Ninja -S /Users/tomholy/Documents/skola/ČVUT/school/3.semestr/PCC/PCC_semestral-project -B /Users/tomholy/Documents/skola/ČVUT/school/3.semestr/PCC/PCC_semestral-project/cmake-build-debug
--- Configuring done (0.1s)
--- Generating done (0.0s)
--- Build files have been written to: /Users/tomholy/Documents/skola/ČVUT/school/3.semestr/PCC/PCC_semestral-project/cmake-build-debug
