@@ -5,14 +5,12 @@
 #include "Ball.hpp"
 #include <iostream>
 
-constexpr size_t STARTING_X = 0;
-constexpr size_t STARTING_Y = 0;
 
-Ball::Ball() {
-    this->x = STARTING_X;
-    this->y = STARTING_Y;
-    startingX = STARTING_X;
-    startingY = STARTING_Y;
+Ball::Ball(size_t startingX, size_t startingY) {
+    this->x = startingX;
+    this->y = startingY;
+    this->startingX = startingX;
+    this->startingY = startingY;
     this->direction = DOWN_RIGHT;
 }
 
@@ -57,6 +55,13 @@ void Ball::move() {
             x += 2; y++;
     }
 }
+
+void Ball::resetPosition() {
+    x = startingX;
+    y = startingY;
+    direction = STOP;
+}
+
 
 
 Direction Ball::getDirection() const {

@@ -10,7 +10,6 @@
 
 class Game {
     Board board;
-    std::pair<size_t, size_t> score;
 
 public:
     Game();
@@ -20,7 +19,6 @@ public:
     void run();
     void render();
     Board getBoard();
-    std::pair<size_t, size_t> getScore();
 };
 
 

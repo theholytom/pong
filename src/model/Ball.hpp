@@ -13,9 +13,10 @@ class Ball {
     size_t x, y, startingX, startingY;
     Direction direction;
 public:
-    Ball();
+    Ball(size_t startingX, size_t startingY);
     void move();
 
+    void resetPosition();
     [[nodiscard]] inline size_t getX() const;
     [[nodiscard]] inline size_t getY() const;
     inline Direction getDirection() const;
