@@ -3,7 +3,6 @@
 //
 
 #include "Game.hpp"
-
 #include <iostream>
 #include <unistd.h>
 #include <termios.h>

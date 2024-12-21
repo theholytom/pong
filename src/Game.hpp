@@ -5,7 +5,6 @@
 #ifndef GAME_HPP
 #define GAME_HPP
 #include "model/Board.hpp"
-#include <cstddef>
 
 
 class Game {

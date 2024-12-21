@@ -14,13 +14,6 @@
 //     return 0;
 // }
 
-#include <stdio.h>
-#include <unistd.h>
-#include <termios.h>
-#include <ctype.h>
-#include <iostream>
-#include <condition_variable>
-
 #include "Game.hpp"
 
 

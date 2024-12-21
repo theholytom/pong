@@ -6,7 +6,6 @@
 #define BOARD_HPP
 #include "Ball.hpp"
 #include "Platform.hpp"
-#include <utility>
 #include <cstddef>
 
 
