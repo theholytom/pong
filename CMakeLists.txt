@@ -13,3 +13,5 @@ add_executable(PCC_semestral_project src/main.cpp
         src/Game.cpp
         src/Game.hpp
         src/model/Direction.cpp)
+
+target_link_libraries(PCC_semestral_project ncurses)

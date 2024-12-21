@@ -9,11 +9,11 @@ Platform::Platform(size_t startingX, size_t startingY, size_t size): x(startingX
 }
 
 void Platform::moveUp() {
-    y--;
+    if (y > 0) y--;
 }
 
 void Platform::moveDown() {
-    y++;
+    if (y < 2 * startingY) y++;
 }
 
 void Platform::resetPosition() {
@@ -29,19 +29,19 @@ void Platform::resetScore() {
     score = 0;
 }
 
-size_t Platform::getX() const {
+size_t& Platform::getX() {
     return x;
 }
 
-size_t Platform::getY() const {
+size_t& Platform::getY() {
     return y;
 }
 
-size_t Platform::getScore() const {
+size_t& Platform::getScore() {
     return score;
 }
 
-size_t Platform::getPlatformSize() const {
+size_t& Platform::getPlatformSize() {
     return platformSize;
 }
 

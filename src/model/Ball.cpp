@@ -11,13 +11,11 @@ Ball::Ball(size_t startingX, size_t startingY) {
     this->y = startingY;
     this->startingX = startingX;
     this->startingY = startingY;
-    this->direction = DOWN_RIGHT;
+    this->direction = static_cast<Direction>(rand() % 12);
 }
 
 void Ball::move() {
     switch (direction) {
-        case STOP:
-            break;
         case UP_LEFT:
             x--; y--;
             break;
@@ -56,23 +54,66 @@ void Ball::move() {
     }
 }
 
+void Ball::bounceOfWall() {
+    // std::cout << "bouncing" << "\r\n";
+    switch (this->direction) {
+        case UP_LEFT:
+            this->direction = DOWN_LEFT;
+            break;
+        case STEEP_UP_LEFT:
+            this->direction = STEEP_DOWN_LEFT;
+            break;
+        case SHALLOW_UP_LEFT:
+            this->direction = SHALLOW_DOWN_LEFT;
+            break;
+        case DOWN_LEFT:
+            this->direction = UP_LEFT;
+            break;
+        case STEEP_DOWN_LEFT:
+            this->direction = STEEP_UP_LEFT;
+            break;
+        case SHALLOW_DOWN_LEFT:
+            this->direction = SHALLOW_UP_LEFT;
+            break;
+        case UP_RIGHT:
+            this->direction = DOWN_RIGHT;
+            break;
+        case STEEP_UP_RIGHT:
+            this->direction = STEEP_DOWN_RIGHT;
+            break;
+        case SHALLOW_UP_RIGHT:
+            this->direction = SHALLOW_DOWN_RIGHT;
+            break;
+        case DOWN_RIGHT:
+            this->direction = UP_RIGHT;
+            break;
+        case STEEP_DOWN_RIGHT:
+            this->direction = STEEP_UP_RIGHT;
+            break;
+        case SHALLOW_DOWN_RIGHT:
+            this->direction = SHALLOW_UP_RIGHT;
+            break;
+    }
+}
+
+
 void Ball::resetPosition() {
     x = startingX;
     y = startingY;
-    direction = STOP;
+    direction = static_cast<Direction>(rand() % 12);
 }
 
 
 
-Direction Ball::getDirection() const {
+Direction& Ball::getDirection() {
     return direction;
 }
 
-size_t Ball::getX() const {
+size_t& Ball::getX() {
     return x;
 }
 
-size_t Ball::getY() const {
+size_t& Ball::getY() {
     return y;
 }
 

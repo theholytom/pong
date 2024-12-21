@@ -10,6 +10,7 @@
 
 class Game {
     Board board;
+    bool isRunning;
 
 public:
     Game();
@@ -17,8 +18,8 @@ public:
     void start();
     void stop();
     void run();
-    void render();
-    Board getBoard();
+    void input(char input);
+    Board& getBoard();
 };
 
 

@@ -17,9 +17,10 @@ public:
     void move();
 
     void resetPosition();
-    [[nodiscard]] inline size_t getX() const;
-    [[nodiscard]] inline size_t getY() const;
-    inline Direction getDirection() const;
+    void bounceOfWall();
+    size_t& getX();
+    size_t& getY();
+    Direction& getDirection();
 
     void setX(size_t x);
     void setY(size_t y);

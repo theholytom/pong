@@ -15,14 +15,13 @@ class Platform {
 public:
     Platform(size_t startingX, size_t startingY, size_t size);
 
-    void tick();
     void moveUp();
     void moveDown();
     void resetPosition();
-    [[nodiscard]] size_t getX() const;
-    [[nodiscard]] size_t getY() const;
-    [[nodiscard]] size_t getPlatformSize() const;
-    [[nodiscard]] size_t getScore() const;
+    size_t& getX();
+    size_t& getY();
+    size_t& getPlatformSize();
+    size_t& getScore();
 
     void increaseScore();
     void resetScore();

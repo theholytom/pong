@@ -16,13 +16,13 @@ class Board {
     Platform playerLeft, playerRight;
 
 public:
-    Ball getBall() const;
-    std::pair<Platform, Platform> getPlayers();
+    Ball& getBall();
+    std::pair<Platform&, Platform&> getPlayers();
 
     Board(size_t width, size_t height);
 
     void resetBoard();
-    void tick();
+    void checkCollisionsAndMove();
     void render();
 };
 
