@@ -18,6 +18,7 @@ public:
 
     void resetPosition();
     void bounceOfWall();
+    void bounceOfPlatform();
     size_t& getX();
     size_t& getY();
     Direction& getDirection();

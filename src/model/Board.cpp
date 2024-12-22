@@ -22,20 +22,53 @@ std::pair<Platform&, Platform&> Board::getPlayers() {
     return {playerLeft, playerRight};
 }
 
+bool Board::isTherePlatform(char s) {
+    switch (s) {
+        case 'l':
+            for (int k = 0; k < PLATFORM_SIZE; k++) {
+                if (ball.getY() == playerLeft.getY() + k) {
+                    return true;
+                }
+            }
+            return false;
+        case 'r':
+            for (int k = 0; k < PLATFORM_SIZE; k++) {
+                if (ball.getY() == playerRight.getY() + k) {
+                    return true;
+                }
+            }
+            return false;
+    }
+    return false;
+}
+
+
 void Board::checkCollisionsAndMove() {
-    if (ball.getY() == 0 || ball.getY() == height) {
+    if (ball.getX() == 2 && isTherePlatform('l')) {
+        // std::cout << "almost there left" << "\r\n";
+        ball.bounceOfPlatform();
+        ball.move();
+    } else if (ball.getX() == width - 2 && isTherePlatform('r')) {
+        // std::cout << "almost there right" << "\r\n";
+        ball.bounceOfPlatform();
+        ball.move();
+    } else if (ball.getY() == 0 || ball.getY() == height) {
         ball.bounceOfWall();
         ball.move();
-    } else if (ball.getX() == -1) {
-        std::cout << "almost there left" << "\r\n";
-    } else if (ball.getX() == width) {
-        std::cout << "almost there right" << "\r\n";
-    } else if (ball.getX() == 1) {
-        std::cout << "scoring left" << "\r\n";
+    } else if (ball.getY() == height + 1) {
+        ball.setY(ball.getY() - 1);
+        ball.bounceOfWall();
+        ball.move();
+    } else if (ball.getY() > height + 2) { // size_t overflow
+        ball.setY(ball.getY() + 1);
+        ball.bounceOfWall();
+        ball.move();
+    } else if ((ball.getX() == 0 && !isTherePlatform('l')) || ball.getX() > width + 100000) { // size_t overflow
+        // std::cout << "scoring left" << "\r\n";
         playerRight.increaseScore();
         resetBoard();
-    } else if (ball.getX() == width - 1) {
-        std::cout << "scoring right" << "\r\n";
+    } else if ((ball.getX() == width - 1 && !isTherePlatform('r')) || ball.getX() >= width) {
+        // std::cout << "scoring right" << "\r\n";
         playerLeft.increaseScore();
         resetBoard();
     } else {
@@ -60,7 +93,6 @@ bool isPlatform(size_t i, size_t j, Platform left, Platform right) {
 }
 
 void Board::render() {
-
     // SCORE
     if (width >= 4) {
         std::cout << "\r\n";
@@ -83,7 +115,7 @@ void Board::render() {
             if (j == 0 || j == width) {
                 std::cout << "#";
             } else if (j == ball.getX() && i == ball.getY()) {
-                std::cout << "o";
+                std::cout << "\u25CF";
             } else if (j == width / 2) {
                 std::cout << ".";
             } else if (isPlatform(i, j, playerLeft, playerRight)) {

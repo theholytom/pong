@@ -96,6 +96,15 @@ void Ball::bounceOfWall() {
     }
 }
 
+void Ball::bounceOfPlatform() {
+    if (this->direction < 6) {
+        this->direction = static_cast<Direction>(rand() % 6 + 6);
+    } else {
+        this->direction = static_cast<Direction>(rand() % 6);
+    }
+}
+
+
 
 void Ball::resetPosition() {
     x = startingX;

@@ -21,6 +21,7 @@ public:
     Board(size_t width, size_t height);
 
     void resetBoard();
+    bool isTherePlatform(char s);
     void checkCollisionsAndMove();
     void render();
 };
