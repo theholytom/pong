@@ -1,22 +1,7 @@
-//
-//
-// #include <iostream>
-// #include <ostream>
-// #include "model/Ball.hpp"
-//
-//
-//
-// int main() {
-//     Ball ball;
-//     std::cout << ball << std::endl;
-//     ball.move();
-//     std::cout << ball << std::endl;
-//     return 0;
-// }
-
 #include "Game.hpp"
 #include <iostream>
 
+/// \brief Prints help instructions for operating the project.
 void printHelp() {
     std::cout << R"(How to operate with this project:
 
@@ -33,7 +18,11 @@ l - move player on the right down
 )" << std::endl;
 }
 
+/// \brief Main function to start the game or display help instructions.
+/// \param argc Number of command-line arguments.
+/// \param argv Array of command-line arguments.
 int main(int argc, char* argv[]) {
+    // Check if the user passed the --help argument
     if (argc == 2) {
         if (std::string(argv[1]) == "--help") {
             printHelp();
@@ -42,10 +31,8 @@ int main(int argc, char* argv[]) {
         std::cerr << "Neplatný argument. Použijte --help pro zobrazení nápovědy.\n";
         return 1;
     }
+    // Create a Game object and start the game
     Game game;
     game.start();
     return 0;
 }
-
-
-

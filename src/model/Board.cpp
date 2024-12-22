@@ -6,28 +6,37 @@
 
 #include <iostream>
 
-constexpr size_t PLATFORM_SIZE = 3;
+constexpr size_t PLATFORM_SIZE = 5;
 
-
+/// \brief Constructs a Board object with specified width and height, and initializes the ball and players.
 Board::Board(size_t width, size_t height): width(width), height(height), ball(width / 2, height / 2), playerLeft(1, height / 2 - (PLATFORM_SIZE - 1) / 2 , PLATFORM_SIZE),
                                            playerRight(width - 1, height / 2 - (PLATFORM_SIZE - 1) / 2 , PLATFORM_SIZE) {
 }
 
-
+/// \brief Gets the ball object.
+/// \return Reference to the ball object.
 Ball& Board::getBall() {
     return ball;
 }
 
+/// \brief Gets the player platforms.
+/// \return Pair of references to the left and right player platforms.
 std::pair<Platform&, Platform&> Board::getPlayers() {
     return {playerLeft, playerRight};
 }
 
+/// \brief Checks if there is a platform at the ball's position.
+/// \param s Character indicating which side ('l' for left, 'r' for right) to check.
+/// \return True if there is a platform, false otherwise.
 bool Board::isTherePlatform(char s) {
     switch (s) {
         case 'l':
             for (int k = 0; k < PLATFORM_SIZE; k++) {
                 if (ball.getY() == playerLeft.getY() + k) {
                     return true;
+                }
+                if (ball.getDirection() == STEEP_UP_LEFT && ball.getY() == playerLeft.getY() + k) {
+                    // Additional condition for steep direction
                 }
             }
             return false;
@@ -42,14 +51,12 @@ bool Board::isTherePlatform(char s) {
     return false;
 }
 
-
+/// \brief Checks for collisions and moves the ball accordingly.
 void Board::checkCollisionsAndMove() {
     if (ball.getX() == 2 && isTherePlatform('l')) {
-        // std::cout << "almost there left" << "\r\n";
         ball.bounceOfPlatform();
         ball.move();
     } else if (ball.getX() == width - 2 && isTherePlatform('r')) {
-        // std::cout << "almost there right" << "\r\n";
         ball.bounceOfPlatform();
         ball.move();
     } else if (ball.getY() == 0 || ball.getY() == height) {
@@ -64,11 +71,9 @@ void Board::checkCollisionsAndMove() {
         ball.bounceOfWall();
         ball.move();
     } else if ((ball.getX() == 0 && !isTherePlatform('l')) || ball.getX() > width + 100000) { // size_t overflow
-        // std::cout << "scoring left" << "\r\n";
         playerRight.increaseScore();
         resetBoard();
     } else if ((ball.getX() == width - 1 && !isTherePlatform('r')) || ball.getX() >= width) {
-        // std::cout << "scoring right" << "\r\n";
         playerLeft.increaseScore();
         resetBoard();
     } else {
@@ -76,13 +81,19 @@ void Board::checkCollisionsAndMove() {
     }
 }
 
-
+/// \brief Resets the board to its initial state.
 void Board::resetBoard() {
     ball.resetPosition();
     playerLeft.resetPosition();
     playerRight.resetPosition();
 }
 
+/// \brief Checks if a given position is occupied by a platform.
+/// \param i Row index.
+/// \param j Column index.
+/// \param left Left platform.
+/// \param right Right platform.
+/// \return True if the position is occupied by a platform, false otherwise.
 bool isPlatform(size_t i, size_t j, Platform left, Platform right) {
     for (int k = 0; k < PLATFORM_SIZE; k++) {
         if ((j == left.getX() && i == left.getY() + k) || (j == right.getX() && i == right.getY() + k)) {
@@ -92,6 +103,7 @@ bool isPlatform(size_t i, size_t j, Platform left, Platform right) {
     return false;
 }
 
+/// \brief Renders the board, including the ball, platforms, and score.
 void Board::render() {
     // SCORE
     if (width >= 4) {
@@ -101,7 +113,7 @@ void Board::render() {
         }
         std::cout << playerLeft.getScore() << " : " << playerRight.getScore() << "\r\n";
     } else {
-        std::cout << "To display score increase with of the board";
+        std::cout << "To display score increase width of the board";
     }
 
     // UPPER BARRIER
@@ -133,6 +145,3 @@ void Board::render() {
     }
     std::cout << "\r\n";
 }
-
-
-

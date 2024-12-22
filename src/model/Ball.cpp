@@ -5,7 +5,9 @@
 #include "Ball.hpp"
 #include <iostream>
 
-
+/// \brief Constructs a Ball object with a starting position.
+/// \param startingX The starting x-coordinate of the ball.
+/// \param startingY The starting y-coordinate of the ball.
 Ball::Ball(size_t startingX, size_t startingY) {
     this->x = startingX;
     this->y = startingY;
@@ -14,6 +16,7 @@ Ball::Ball(size_t startingX, size_t startingY) {
     this->direction = static_cast<Direction>(rand() % 12);
 }
 
+/// \brief Moves the ball in its current direction.
 void Ball::move() {
     switch (direction) {
         case UP_LEFT:
@@ -54,8 +57,8 @@ void Ball::move() {
     }
 }
 
+/// \brief Bounces the ball off a wall by changing its direction.
 void Ball::bounceOfWall() {
-    // std::cout << "bouncing" << "\r\n";
     switch (this->direction) {
         case UP_LEFT:
             this->direction = DOWN_LEFT;
@@ -96,6 +99,7 @@ void Ball::bounceOfWall() {
     }
 }
 
+/// \brief Bounces the ball off a platform by changing its direction randomly.
 void Ball::bounceOfPlatform() {
     if (this->direction < 6) {
         this->direction = static_cast<Direction>(rand() % 6 + 6);
@@ -104,38 +108,48 @@ void Ball::bounceOfPlatform() {
     }
 }
 
-
-
+/// \brief Resets the ball to its starting position and direction.
 void Ball::resetPosition() {
     x = startingX;
     y = startingY;
     direction = static_cast<Direction>(rand() % 12);
 }
 
-
-
+/// \brief Gets the current direction of the ball.
+/// \return The current direction of the ball.
 Direction& Ball::getDirection() {
     return direction;
 }
 
+/// \brief Gets the current x-coordinate of the ball.
+/// \return The current x-coordinate of the ball.
 size_t& Ball::getX() {
     return x;
 }
 
+/// \brief Gets the current y-coordinate of the ball.
+/// \return The current y-coordinate of the ball.
 size_t& Ball::getY() {
     return y;
 }
 
+/// \brief Sets the x-coordinate of the ball.
+/// \param x The new x-coordinate of the ball.
 void Ball::setX(const size_t x) {
     this->x = x;
 }
 
+/// \brief Sets the y-coordinate of the ball.
+/// \param y The new y-coordinate of the ball.
 void Ball::setY(const size_t y) {
     this->y = y;
 }
 
+/// \brief Overloads the output stream operator for the Ball class.
+/// \param o The output stream.
+/// \param ball The ball object to output.
+/// \return The output stream.
 std::ostream & operator<< (std::ostream & o, Ball ball) {
     o << "Ball x: " << ball.x << ", y: " << ball.y << ", direction: " << ball.direction;
     return o;
 }
-
