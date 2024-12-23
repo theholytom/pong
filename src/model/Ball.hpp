@@ -25,6 +25,7 @@ public:
 
     void setX(size_t x);
     void setY(size_t y);
+    void setDirection(Direction x);
 
     friend std::ostream & operator<< (std::ostream & o, Ball ball);
 };

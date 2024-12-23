@@ -18,7 +18,7 @@ Ball::Ball(size_t startingX, size_t startingY) {
 
 /// \brief Moves the ball in its current direction.
 void Ball::move() {
-    switch (direction) {
+    switch (this->direction) {
         case UP_LEFT:
             x--; y--;
             break;
@@ -144,6 +144,13 @@ void Ball::setX(const size_t x) {
 void Ball::setY(const size_t y) {
     this->y = y;
 }
+
+/// \brief Sets the direction of the ball.
+/// \param dir The new direction of the ball.
+void Ball::setDirection(Direction dir) {
+    this->direction = dir;
+}
+
 
 /// \brief Overloads the output stream operator for the Ball class.
 /// \param o The output stream.

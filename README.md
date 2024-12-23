@@ -15,7 +15,7 @@ cmake ..
 make
 ./PCC_semestral_project
 ```
- - Alternatively:
+ - Alternatively to view help:
 
 ```cpp
 ...
@@ -28,7 +28,7 @@ make
 ```cpp
 ...
 make
-neconeco
+./unit_tests
 ```
 
 ## Controls
@@ -46,4 +46,7 @@ When the game starts, it asks you to press space for the game to start.
 
 When the ball hits the paddle, the ball may change the direction.
 
+## Testing
+
+Key methods are covered by simple unit tests.
 

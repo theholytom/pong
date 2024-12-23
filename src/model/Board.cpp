@@ -59,9 +59,6 @@ void Board::checkCollisionsAndMove() {
     } else if (ball.getX() == width - 2 && isTherePlatform('r')) {
         ball.bounceOfPlatform();
         ball.move();
-    } else if (ball.getY() == 0 || ball.getY() == height) {
-        ball.bounceOfWall();
-        ball.move();
     } else if (ball.getY() == height + 1) {
         ball.setY(ball.getY() - 1);
         ball.bounceOfWall();
@@ -76,6 +73,9 @@ void Board::checkCollisionsAndMove() {
     } else if ((ball.getX() == width - 1 && !isTherePlatform('r')) || ball.getX() >= width) {
         playerLeft.increaseScore();
         resetBoard();
+    } else if (ball.getY() == 0 || ball.getY() == height) {
+        ball.bounceOfWall();
+        ball.move();
     } else {
         ball.move();
     }
